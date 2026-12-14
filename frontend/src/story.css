@@ -1,0 +1,160 @@
+.story {
+    overflow-x: clip;
+    font-size: 18px;
+    line-height: 1.6
+}
+
+.story h2 {
+    font-size: clamp(28px, 5vw, 44px);
+    text-align: center;
+    margin: 80px 0 20px
+}
+
+.story>p {
+    max-width: 40em;
+    margin: auto;
+    text-align: center
+}
+
+.strip {
+    overflow: hidden;
+    white-space: nowrap;
+    background: #10213f;
+    color: #ff8a1f;
+    padding: 14px 0;
+    margin: 50px 0;
+    transform: rotate(-3deg);
+    border-block: 8px dashed #fff;
+    font-size: 26px;
+    font-weight: 700
+}
+
+.strip div {
+    display: inline-block;
+    animation: slide 25s linear infinite
+}
+
+@keyframes slide {
+    to {
+        transform: translateX(-50%)
+    }
+}
+
+.story ol {
+    list-style: none;
+    padding: 0
+}
+
+.story li {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    background: #fff;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 24px 0;
+    width: min(520px, 85%);
+    box-shadow: 0 8px 24px #10213f22
+}
+
+.story li:nth-child(even) {
+    margin-left: auto
+}
+
+.story li>span {
+    flex: none;
+    font-size: 42px;
+    width: 74px;
+    height: 74px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #10213f;
+    color: #ff8a1f
+}
+
+.story li h3,
+.story li p {
+    margin: 0
+}
+
+.story .reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: .7s
+}
+
+.story li.reveal {
+    transform: translateX(-120px) rotate(-6deg)
+}
+
+.story li.reveal:nth-child(even) {
+    transform: translateX(120px) rotate(6deg)
+}
+
+.story .reveal.show {
+    opacity: 1;
+    transform: none
+}
+
+.story li.show>span {
+    animation: spin .9s
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(-360deg) scale(0)
+    }
+}
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    width: 100%;
+    background: #ff8a1f;
+    transform-origin: left;
+    z-index: 9;
+    display: none
+}
+
+@supports(animation-timeline:scroll()) {
+    .progress {
+        display: block;
+        animation: grow linear;
+        animation-timeline: scroll()
+    }
+}
+
+@keyframes grow {
+    from {
+        transform: scaleX(0)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .story * {
+        animation: none !important;
+        transition: none !important
+    }
+
+    .story .reveal {
+        opacity: 1;
+        transform: none !important
+    }
+}
+/* right side cut fix */
+.story{padding:0 12px}
+.story li{box-sizing:border-box;width:min(520px,100%)}
+.story li>div{min-width:0;overflow-wrap:anywhere}
+.story li.reveal:not(.show),.story li.reveal:nth-child(even):not(.show){transform:translateY(60px)}
+@media(max-width:600px){.story li{gap:12px;padding:14px}.story li>span{width:52px;height:52px;font-size:28px}}
+
+/* no sideways overflow */
+html,body{overflow-x:hidden;max-width:100%}
+.story{width:100%;box-sizing:border-box;overflow:hidden}
+.story .strip{transform:none}
+.story ol{margin-left:0;margin-right:0}
+.story li.reveal,.story li.reveal:nth-child(even){transform:none;margin-left:auto;margin-right:auto}
+.story li.reveal.show{animation:rise .7s}
