@@ -1,0 +1,260 @@
+:root {
+    --bg: #141414;
+    --card: #1f1f1f;
+    --accent: #ff8a1f
+}
+
+html,
+body {
+    background: var(--bg);
+    color: #fff
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: linear-gradient(#000e, #0000);
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 16px 4%
+}
+
+nav>b span {
+    color: var(--accent)
+}
+
+nav button {
+    background: var(--accent);
+    color: #040303;
+    border: 10;
+    width: 5;
+    height: 10;
+    border-radius: 15px
+}
+
+.hero {
+    min-height: 85vh;
+    margin-top: -70px;
+    align-items: flex-start;
+    text-align: left;
+    padding: 120px 4% 100px;
+    background: linear-gradient(90deg, #000d, #0000 70%), linear-gradient(#0000 60%, var(--bg)), url(/photos/hero.jpg) center/cover, #222
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    max-width: 11em
+}
+
+.hero p {
+    font-size: clamp(16px, 2vw, 24px);
+    max-width: 24em
+}
+
+.hero .filters {
+    justify-content: flex-start
+}
+
+.hero input {
+    background: #000a;
+    border: 1px solid #777;
+    color: #fff;
+    min-width: 240px
+}
+
+.hero button {
+    background: #fff;
+    color: #000;
+    border: 0;
+    border-radius: 4px;
+    font-size: 18px;
+    padding: 12px 26px
+}
+
+.hero button:hover {
+    background: #ffffffb0
+}
+
+main {
+    max-width: none;
+    padding: 0 4% 40px;
+    margin-top: -60px;
+    position: relative
+}
+
+main h2,
+.story h2 {
+    font-size: 22px;
+    text-align: left;
+    margin: 36px 0 8px
+}
+
+.tiles,
+.grid {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 24px 4px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none
+}
+
+.tiles::-webkit-scrollbar,
+.grid::-webkit-scrollbar {
+    display: none
+}
+
+.tiles button {
+    flex: none;
+    width: 260px;
+    height: 150px;
+    border-radius: 6px;
+    border: 0;
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    scroll-snap-align: start;
+    transition: transform .3s, box-shadow .3s
+}
+
+.tiles button:hover,
+.tiles button.on {
+    transform: scale(1.18);
+    z-index: 3;
+    box-shadow: 0 10px 30px #000;
+    border: 0;
+    outline: 3px solid #fff
+}
+
+.box {
+    background: var(--card);
+    box-shadow: none;
+    border-radius: 6px
+}
+
+.grid .box {
+    flex: none;
+    width: 230px;
+    margin: 0;
+    scroll-snap-align: start;
+    transition: transform .3s, box-shadow .3s, background .3s
+}
+
+.grid .box:hover {
+    transform: scale(1.12);
+    z-index: 3;
+    background: #2b2b2b;
+    box-shadow: 0 12px 30px #000
+}
+
+.avatar {
+    background: linear-gradient(135deg, var(--accent), #c1121f);
+    color: #fff;
+    border-radius: 6px;
+    width: 100%;
+    height: 110px;
+    font-size: 48px
+}
+
+.box h3 {
+    margin: 10px 0 4px
+}
+
+.box p {
+    color: #b3b3b3;
+    margin: 2px 0
+}
+
+.box strong {
+    color: #46d369
+}
+
+.box input,
+.box select,
+.box textarea,
+.filters input {
+    background: #333;
+    color: #fff;
+    border: 0;
+    border-radius: 4px
+}
+
+.box details {
+    margin-top: 8px
+}
+
+.box summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 700
+}
+
+.overlay {
+    background: #000c;
+    backdrop-filter: blur(6px)
+}
+
+.overlay form {
+    background: #000d;
+    border-radius: 6px;
+    padding: 32px 28px;
+    box-shadow: none
+}
+
+button {
+    border-radius: 4px
+}
+
+.link {
+    color: #b3b3b3
+}
+
+.story li {
+    background: var(--card);
+    box-shadow: none
+}
+
+.story li>span {
+    background: linear-gradient(135deg, var(--accent), #c1121f);
+    color: #fff
+}
+
+.story>p {
+    color: #b3b3b3
+}
+
+.story .strip {
+    background: #000;
+    border-color: #333
+}
+
+footer {
+    background: #000;
+    color: #777
+}
+
+/* spider web cursor */
+.focus {
+    width: 240px;
+    height: 240px;
+    margin: -120px;
+    border-radius: 0;
+    opacity: .75;
+    filter: drop-shadow(0 0 6px #fff8);
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22 fill=%22none%22 stroke=%22white%22 stroke-width=%221.2%22 stroke-linecap=%22round%22%3E%3Cline x1=%22100%22 y1=%22100%22 x2=%22198.0%22 y2=%22100.0%22/%3E%3Cline x1=%22100%22 y1=%22100%22 x2=%22184.9%22 y2=%22149.0%22/%3E%3Cline x1=%22100%22 y1=%22100%22 x2=%22149.0%22 y2=%22184.9%22/%3E%3Cline x1=%22100%22 y1=%22100%22 x2=%22100.0%22 y2=%22198.0%22/%3E%3Cline x1=%22100%22 y1=%22100%22 x2=%2251.0%22 y2=%22184.9%22/%3E%3Cline x1=%22100%22 y1=%22100%22 x2=%2215.1%22 y2=%22149.0%22/%3E%3Cline x1=%22100%22 y1=%22100%22 x2=%222.0%22 y2=%22100.0%22/%3E%3Cline x1=%22100%22 y1=%22100%22 x2=%2215.1%22 y2=%2251.0%22/%3E%3Cline x1=%22100%22 y1=%22100%22 x2=%2251.0%22 y2=%2215.1%22/%3E%3Cline x1=%22100%22 y1=%22100%22 x2=%22100.0%22 y2=%222.0%22/%3E%3Cline x1=%22100%22 y1=%22100%22 x2=%22149.0%22 y2=%2215.1%22/%3E%3Cline x1=%22100%22 y1=%22100%22 x2=%22184.9%22 y2=%2251.0%22/%3E%3Cpath d=%22M116.0 100.0Q113.9 103.7 113.9 108.0Q110.2 110.2 108.0 113.9Q103.7 113.9 100.0 116.0Q96.3 113.9 92.0 113.9Q89.8 110.2 86.1 108.0Q86.1 103.7 84.0 100.0Q86.1 96.3 86.1 92.0Q89.8 89.8 92.0 86.1Q96.3 86.1 100.0 84.0Q103.7 86.1 108.0 86.1Q110.2 89.8 113.9 92.0Q113.9 96.3 116.0 100.0%22/%3E%3Cpath d=%22M132.0 100.0Q127.8 107.5 127.7 116.0Q120.4 120.4 116.0 127.7Q107.5 127.8 100.0 132.0Q92.5 127.8 84.0 127.7Q79.6 120.4 72.3 116.0Q72.2 107.5 68.0 100.0Q72.2 92.5 72.3 84.0Q79.6 79.6 84.0 72.3Q92.5 72.2 100.0 68.0Q107.5 72.2 116.0 72.3Q120.4 79.6 127.7 84.0Q127.8 92.5 132.0 100.0%22/%3E%3Cpath d=%22M148.0 100.0Q141.7 111.2 141.6 124.0Q130.5 130.5 124.0 141.6Q111.2 141.7 100.0 148.0Q88.8 141.7 76.0 141.6Q69.5 130.5 58.4 124.0Q58.3 111.2 52.0 100.0Q58.3 88.8 58.4 76.0Q69.5 69.5 76.0 58.4Q88.8 58.3 100.0 52.0Q111.2 58.3 124.0 58.4Q130.5 69.5 141.6 76.0Q141.7 88.8 148.0 100.0%22/%3E%3Cpath d=%22M164.0 100.0Q155.6 114.9 155.4 132.0Q140.7 140.7 132.0 155.4Q114.9 155.6 100.0 164.0Q85.1 155.6 68.0 155.4Q59.3 140.7 44.6 132.0Q44.4 114.9 36.0 100.0Q44.4 85.1 44.6 68.0Q59.3 59.3 68.0 44.6Q85.1 44.4 100.0 36.0Q114.9 44.4 132.0 44.6Q140.7 59.3 155.4 68.0Q155.6 85.1 164.0 100.0%22/%3E%3Cpath d=%22M180.0 100.0Q169.5 118.6 169.3 140.0Q150.9 150.9 140.0 169.3Q118.6 169.5 100.0 180.0Q81.4 169.5 60.0 169.3Q49.1 150.9 30.7 140.0Q30.5 118.6 20.0 100.0Q30.5 81.4 30.7 60.0Q49.1 49.1 60.0 30.7Q81.4 30.5 100.0 20.0Q118.6 30.5 140.0 30.7Q150.9 49.1 169.3 60.0Q169.5 81.4 180.0 100.0%22/%3E%3Cpath d=%22M196.0 100.0Q183.5 122.4 183.1 148.0Q161.1 161.1 148.0 183.1Q122.4 183.5 100.0 196.0Q77.6 183.5 52.0 183.1Q38.9 161.1 16.9 148.0Q16.5 122.4 4.0 100.0Q16.5 77.6 16.9 52.0Q38.9 38.9 52.0 16.9Q77.6 16.5 100.0 4.0Q122.4 16.5 148.0 16.9Q161.1 38.9 183.1 52.0Q183.5 77.6 196.0 100.0%22/%3E%3C/svg%3E") center/contain no-repeat;
+    animation: webspin 24s linear infinite
+}
+
+@keyframes webspin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+main{margin-top:0;padding-top:30px}
+.hero{padding-bottom:70px}

@@ -1,0 +1,12 @@
+cd backend
+export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+export JWT_SECRET="pixnear-local-secret-key-1234567890-abcd"
+export ADMIN_EMAIL="admin@example.com"
+export ADMIN_PASSWORD="Admin@12345"
+mvn spring-boot:run
+
+
+
+
+cd frontend
+npm run dev

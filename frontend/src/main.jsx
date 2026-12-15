@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 import Story from "./Story.jsx";
+import Footer from "./Details.jsx";
+import Web from "./Web.jsx";
+import "./Style1.css";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
@@ -126,7 +129,7 @@ function App() {
     <>
       <nav>
         <b>
-          Pix<span>Near</span>
+          Photo<span>Grapher</span>
         </b>
         {user ? (
           <button
@@ -149,7 +152,7 @@ function App() {
             style={{ backgroundImage: pic("slide" + i, t, i + 1, 1600, 900) }}
           />
         ))}
-        <i className="focus" />
+        <Web />
         <h1>Your moment, shot by someone nearby</h1>
         <p>Compare prices, pick a date and book a local photographer.</p>
         <form
@@ -167,7 +170,7 @@ function App() {
         </form>
       </section>
 
-      <div className="strip">
+      {/* <div className="strip">
         <div>
           {[...SHOTS, ...SHOTS].map((t, i) => (
             <img
@@ -177,7 +180,7 @@ function App() {
             />
           ))}
         </div>
-      </div>
+      </div> */}
 
       <main>
         <h2>What are we shooting?</h2>
@@ -384,9 +387,7 @@ function App() {
           <img className="big" src={zoom} alt="Enlarged" />
         </div>
       )}
-      <footer>
-        PixNear: find, compare and book photographers in your city.
-      </footer>
+      <Footer />
     </>
   );
 }

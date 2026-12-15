@@ -1,0 +1,50 @@
+.site-foot {
+    text-align: left;
+    background: #000;
+    color: #8c8c8c;
+    padding: 48px 4% 24px;
+    margin-top: 40px;
+    border-top: 1px solid #222
+}
+
+.site-foot .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px
+}
+
+.site-foot .brand {
+    font-size: 26px;
+    color: #fff
+}
+
+.site-foot .brand span {
+    color: #ff8a1f
+}
+
+.site-foot h4 {
+    color: #fff;
+    margin: 0 0 12px
+}
+
+.site-foot a,
+.site-foot span {
+    display: block;
+    color: #8c8c8c;
+    text-decoration: none;
+    margin: 8px 0;
+    transition: color .2s, transform .2s
+}
+
+.site-foot a:hover {
+    color: #ff8a1f;
+    transform: translateX(4px)
+}
+
+.site-foot .copy {
+    text-align: center;
+    border-top: 1px solid #222;
+    margin-top: 32px;
+    padding-top: 20px;
+    font-size: 14px
+}

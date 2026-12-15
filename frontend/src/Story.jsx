@@ -115,10 +115,10 @@ export default function Story() {
       <h2 className="reveal">Booking kaise hoti hai</h2>
       <ol className="steps">
         {[
-          "City chunein aur photographers dekhein",
-          "Rate aur shoot types compare karein",
-          "Date aur time ke saath request bhejein",
-          "Photographer accept karega, aur aapka slot tay",
+          "Select a city and view photographers",
+          "Compare Rates and Shoot Types",
+          "Send Request with Date and Time",
+          "The photographer will accept, and your slot will be confirmed",
         ].map((t, i) => (
           <li className="reveal" key={t}>
             <span>{i + 1}</span>
